@@ -59,14 +59,15 @@ This pattern matches:
 
 The tool takes the path of the log file as a positional argument.
 
-### 1. Dry Run / Testing with Mock Data
-To test the tool's log parsing and reporting pipeline without utilizing live API requests:
+### 1. Instant Testing (Offline / Demo Mode)
+If you want to try the tool instantly without setting up an AbuseIPDB account or configuring an API key, you can run the analyzer on any log file (like the included `mock_auth.log`):
 ```bash
-python3 analyzer.py mock_auth.log --mock
+python3 analyzer.py mock_auth.log
 ```
+The script will detect that no API key has been configured, print `[!] No API key found. Running in OFFLINE / DEMO mode.`, and generate high-quality synthetic threat intelligence data to populate the report outputs successfully.
 
 ### 2. Live Scan with AbuseIPDB Key
-To run the analyzer against a live system log file (requires root access or appropriate read permissions to `/var/log/auth.log`):
+To run the analyzer against a live system log file using real threat intelligence queries (requires root access or appropriate read permissions to `/var/log/auth.log`):
 ```bash
 python3 analyzer.py /var/log/auth.log
 ```

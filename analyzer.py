@@ -254,10 +254,15 @@ def main() -> None:
     load_dotenv()
     api_key = os.getenv("ABUSEIPDB_API_KEY")
 
-    if not api_key and not args.mock:
-        print("[!] Warning: ABUSEIPDB_API_KEY environment variable not set. Running in MOCK/DRY-RUN mode.", file=sys.stderr)
-        print("[!] Retrieve your API key from AbuseIPDB and specify it in a local .env file to enable live checks.", file=sys.stderr)
-        args.mock = True
+    placeholder_keys = {"your_api_key_here", "your_actual_abuseipdb_api_key", ""}
+    is_valid_key = api_key is not None and api_key.strip() not in placeholder_keys and not api_key.startswith("your_")
+
+    if not is_valid_key:
+        if not args.mock:
+            print("[!] No API key found. Running in OFFLINE / DEMO mode.", file=sys.stderr)
+            args.mock = True
+        else:
+            print("[*] Running in OFFLINE / DEMO mode (explicitly requested).", file=sys.stderr)
 
     # 1. Parse Log File
     print(f"[*] Parsing log file: {args.log_file}...")
